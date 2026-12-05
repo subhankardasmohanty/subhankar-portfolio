@@ -160,7 +160,7 @@ export const educationData = {
 
 export const problemSolvingData = {
   language: "Java",
-  problemsSolved: "100+",
+  problemsSolved: "200+",
   platform: "LeetCode",
   profileUrl: "https://leetcode.com/u/subhankar_das_mohanty/",
   summary:

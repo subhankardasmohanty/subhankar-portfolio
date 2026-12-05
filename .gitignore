@@ -37,7 +37,6 @@ yarn-error.log*
 .vercel
 
 # private profile photograph
-public/images/photo-dp-me.jpeg
 public/images/profile.jpg
 
 # typescript

@@ -6,6 +6,7 @@ export const siteConfig = {
   tagline:
     "Building software, solving problems, and exploring the possibilities of technology.",
   location: "Bhubaneswar, India",
+  profileImage: "/images/photo-dp-me.jpeg",
   siteUrl: "https://subhankardasmohanty.dev",
   email: {
     // Configure your email address here when ready to enable direct mailto links

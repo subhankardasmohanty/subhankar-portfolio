@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# private profile photograph
+public/images/photo-dp-me.jpeg
+public/images/profile.jpg
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

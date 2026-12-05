@@ -18,14 +18,14 @@ export default function Hero() {
         className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#A3E635]/[0.07] blur-[120px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-        <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8 lg:gap-10">
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-24">
+        <div className="grid items-center gap-8 md:grid-cols-12 md:gap-6 lg:gap-4">
           {/* Left column: Intro & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="md:col-span-7"
+            className="md:col-span-6"
           >
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111318] px-3.5 py-1.5 text-xs text-[#9CA3AF]">
               <span
@@ -95,7 +95,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
-            className="flex justify-center md:col-span-5 md:justify-end"
+            className="flex justify-center md:col-span-6 md:justify-end"
           >
             <HalftonePortrait
               src={siteConfig.profileImage}

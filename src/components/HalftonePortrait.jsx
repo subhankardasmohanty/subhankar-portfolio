@@ -19,9 +19,6 @@ export default function HalftonePortrait({
   useEffect(() => {
     let isMounted = true;
     const img = new window.Image();
-    if (/^https?:\/\//i.test(src)) {
-      img.crossOrigin = "anonymous";
-    }
     img.src = src;
 
     const renderHalftone = () => {
@@ -83,13 +80,13 @@ export default function HalftonePortrait({
 
       ctx.clearRect(0, 0, width, height);
 
-      // High-density halftone grid for crisp editorial facial detail
-      const step = Math.max(3.6, Math.min(4.6, width / 115));
-      const maxRadius = step * 0.48;
+      // High-density halftone grid for crisp facial features
+      const step = Math.max(3.0, Math.min(3.9, width / 145));
+      const maxRadius = step * 0.49;
       const centerX = width * 0.5;
-      const centerY = height * 0.47;
-      const radiusX = width * 0.49;
-      const radiusY = height * 0.5;
+      const centerY = height * 0.45;
+      const radiusX = width * 0.45;
+      const radiusY = height * 0.48;
 
       for (let y = step * 0.5; y < height; y += step) {
         for (let x = step * 0.5; x < width; x += step) {
@@ -103,23 +100,23 @@ export default function HalftonePortrait({
 
           // Perceived luminance (0..1)
           const rawL = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-          // Editorial contrast curve for bright facial highlights & clean darks
-          const lum = Math.max(0, Math.min(1, (rawL - 0.45) * 1.45 + 0.52));
+          // Strong editorial contrast so facial features pop clearly
+          const lum = Math.max(0, Math.min(1, (rawL - 0.42) * 1.65 + 0.55));
 
-          // Elliptical vignette so edges dissolve naturally into #08090B
+          // Face-centered elliptical vignette to dissolve peripheral bokeh into #08090B
           const dx = (x - centerX) / radiusX;
           const dy = (y - centerY) / radiusY;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          const edgeFade = 1 - smoothstep(0.62, 0.99, dist);
+          const edgeFade = 1 - smoothstep(0.48, 0.96, dist);
 
           if (edgeFade <= 0.02) continue;
 
-          const dotRadius = maxRadius * Math.pow(lum, 0.72) * edgeFade;
+          const dotRadius = maxRadius * Math.pow(lum, 0.65) * edgeFade;
           if (dotRadius < 0.28) continue;
 
-          // Bright white dots for facial highlights, subtle grey for darker tones
-          const shade = Math.round(145 + lum * 110);
-          const alpha = Math.min(1, (0.38 + lum * 0.62) * edgeFade);
+          // Bright white dots for facial highlights, crisp grey for darker tones
+          const shade = Math.round(175 + lum * 80);
+          const alpha = Math.min(1, (0.5 + lum * 0.5) * edgeFade);
 
           ctx.fillStyle = `rgba(${shade}, ${shade}, ${shade}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
@@ -157,15 +154,15 @@ export default function HalftonePortrait({
   }, [src]);
 
   return (
-    <div className="group relative mx-auto w-full max-w-[390px] sm:max-w-[470px] lg:max-w-[550px]">
-      {/* Visible yet refined lime-green (#A3E635) radial glow behind portrait */}
+    <div className="group relative mx-auto w-full max-w-[360px] sm:max-w-[500px] lg:max-w-[620px]">
+      {/* Stronger lime-green (#A3E635) radial glow behind portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(163,230,53,0.20)_0%,rgba(163,230,53,0.07)_44%,transparent_72%)] opacity-85 blur-2xl transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_46%,rgba(163,230,53,0.28)_0%,rgba(163,230,53,0.10)_45%,transparent_74%)] opacity-90 blur-2xl transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-10 rounded-full bg-[#A3E635]/[0.14] blur-[76px] transition-all duration-500 group-hover:bg-[#A3E635]/[0.24]"
+        className="pointer-events-none absolute inset-8 rounded-full bg-[#A3E635]/[0.18] blur-[84px] transition-all duration-500 group-hover:bg-[#A3E635]/[0.28]"
       />
 
       <div

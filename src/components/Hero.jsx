@@ -95,7 +95,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
-            className="flex justify-center md:col-span-6 md:justify-end"
+            className="flex justify-center md:col-span-6 md:justify-end lg:-mr-6"
           >
             <HalftonePortrait
               src={siteConfig.profileImage}

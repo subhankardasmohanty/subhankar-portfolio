@@ -18,21 +18,21 @@ export default function Hero() {
         className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#A3E635]/[0.07] blur-[120px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-24">
-        <div className="grid items-center gap-8 md:grid-cols-12 md:gap-6 lg:gap-4">
+      <div className="relative mx-auto max-w-[1380px] px-4 py-16 sm:px-6 sm:py-22 lg:px-10 lg:py-24 xl:px-12">
+        <div className="grid items-center gap-8 md:grid-cols-12 md:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
           {/* Left column: Intro & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="md:col-span-6"
+            className="md:col-span-6 lg:col-span-1"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111318] px-3.5 py-1.5 text-xs text-[#9CA3AF]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#A3E635]/20 bg-[#111318] px-3 py-1.5 text-[11px] text-[#9CA3AF] sm:px-3.5 sm:text-xs">
               <span
-                className="h-2 w-2 rounded-full bg-[#A3E635]"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A3E635] sm:h-2 sm:w-2"
                 aria-hidden="true"
               />
-              <span>B.Tech CSE &apos;29 · ITER, Bhubaneswar</span>
+              <span>Computer Science Undergraduate · Class of 2029</span>
             </div>
 
             <h1 className="text-4xl font-semibold tracking-tight text-[#F5F5F5] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
@@ -95,7 +95,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
-            className="flex justify-center md:col-span-6 md:justify-end lg:-mr-6"
+            className="flex justify-center md:col-span-6 md:justify-end lg:col-span-1"
           >
             <HalftonePortrait
               src={siteConfig.profileImage}

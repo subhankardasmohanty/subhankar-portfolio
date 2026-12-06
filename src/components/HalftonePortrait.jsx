@@ -154,7 +154,7 @@ export default function HalftonePortrait({
   }, [src]);
 
   return (
-    <div className="group relative mx-auto w-full max-w-[360px] sm:max-w-[500px] lg:max-w-[620px]">
+    <div className="group relative mx-auto w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[580px] xl:max-w-[640px]">
       {/* Stronger lime-green (#A3E635) radial glow behind portrait */}
       <div
         aria-hidden="true"
